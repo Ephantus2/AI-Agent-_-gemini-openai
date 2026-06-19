@@ -1,0 +1,6 @@
+google-genai
+django
+python-dotenv
+chromadb
+langchain 
+langchain-openai
