@@ -39,3 +39,26 @@ def execute_tool(tool_name, arguments):
         return "tool not found"
     
     return tool(**arguments)
+
+def run_agent(question):
+    descision = choose_tool(question)
+    tool_name = descision["tool"]
+    arguments = descision["arguments"]
+    
+    result = execute_tool(
+        tool_name,
+        arguments
+    )
+    
+    final_prompt = f"""
+    User Question:
+    {question}
+    
+    Tool Result:
+    {result}
+    
+    Provide a helpful answer
+    """
+    return ask_gemini(
+        final_prompt
+    )
